@@ -23,7 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
   # OpenVSP publishes prebuilt Ubuntu packages; no Linux package exists in
   # nixpkgs and the source build pulls a large set of bundled dependencies.
   src = fetchurl {
-    url = "https://openvsp.org/zips/current/linux/OpenVSP-${finalAttrs.version}-Ubuntu-24.04_amd64.deb";
+    urls =
+      let
+        file = "OpenVSP-${finalAttrs.version}-Ubuntu-24.04_amd64.deb";
+      in
+      [
+        "https://openvsp.org/zips/old/linux/${file}"
+        "https://openvsp.org/zips/current/linux/${file}"
+      ];
     hash = "sha256-ntkz/CD+MFstVDgj/TCm4ds2KM4ZyG1pFf0NXLo6J0Q=";
   };
 

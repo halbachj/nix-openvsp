@@ -158,8 +158,9 @@ The GUI needs a working OpenGL stack. It can be smoke-tested headlessly with
 2. Leave the old `hash` in place and run `nix build`; Nix prints the expected
    hash, which you copy back.
 
-The `.deb` URL uses upstream's `current` directory, so old versions disappear
-when NASA publishes a release.
+Nix looks for the versioned `.deb` in OpenVSP's `old` archive first, then in
+`current` for releases that haven't been archived yet. Both locations must
+provide the same pinned SHA-256 hash.
 
 ## License
 
